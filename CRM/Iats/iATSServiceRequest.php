@@ -406,14 +406,14 @@ class CRM_Iats_iATSServiceRequest {
       // watchdog('civicrm_iatspayments_com', 'csv: <pre>!data</pre>', array('!data' => print_r($box,TRUE)), WATCHDOG_NOTICE);.
       if (1 < count($box)) {
         // Data is an array of rows, the first of which is the column headers.
-        $headers = array_flip(array_map('trim',str_getcsv($box[0])));
+        $headers = array_flip(array_map('trim',str_getcsv($box[0], ',', '"', '\\')));
         for ($i = 1; $i < count($box); $i++) {
           if (empty($box[$i])) {
             continue;
           }
           $transaction = new stdClass();
           // save the raw data in 'data'
-          $data = str_getcsv($box[$i]);
+          $data = str_getcsv($box[$i], ',', '"', '\\');
           // and then store it as an associate array based on the headers
           $record = [];
           foreach($headers as $label => $column_i) {
