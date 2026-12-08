@@ -108,8 +108,10 @@ class CRM_Iats_Form_IATSOneTimeCharge extends CRM_Core_Form {
       'payment_processor'   => $payment_processor_id,
       'is_test'        => $values['is_test'], /* propagate the is_test value from the form */
     ];
+    // Fall back to the recurring series if it has no contribution to use as a template.
+    $contribution_recur = civicrm_api3('ContributionRecur', 'getsingle', ['id' => $contribution_recur_id]);
     foreach (['payment_instrument_id', 'currency', 'financial_type_id'] as $key) {
-      $contribution[$key] = $contribution_template[$key];
+      $contribution[$key] = $contribution_template[$key] ?? $contribution_recur[$key] ?? NULL;
     }
     if ($is_recurrence) {
       $contribution['source'] = "iATS Payments $subtype Recurring Contribution (id=$contribution_recur_id)";
