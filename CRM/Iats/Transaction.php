@@ -238,7 +238,7 @@ class CRM_Iats_Transaction {
         }
       }
       /* And then I'm done unless it completed */
-      if ($payment_result['payment_status_id'] == 1 && $success) {
+      if ($payment_result['payment_status_id'] == 1 && $success && !empty($contribution['id'])) {
         /* success, and the transaction has completed */
         $complete = ['id' => $contribution['id'],
           'payment_processor_id' => $contribution['payment_processor'],
